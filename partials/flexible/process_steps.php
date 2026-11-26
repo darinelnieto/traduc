@@ -15,7 +15,7 @@ wp_enqueue_script(
 if ( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly.
 }
-$cream = get_field('cream_group');
+$cream = get_sub_field('cream_group');
 if(!empty($cream['process_steps'])):
 $steps = $cream['process_steps'];
 $key = 0;

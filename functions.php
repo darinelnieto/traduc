@@ -323,6 +323,125 @@ function traduc_doc_types() {
   return $types ? $types : array('Certificada', 'Médica', 'Legal', 'Otro');
 }
 
+/**
+ * Migración: la home pasa de la plantilla fija "traduc-page" a la plantilla flexible.
+ *
+ * Los valores que tenía la home siguen guardados en postmeta con los nombres del antiguo
+ * grupo ACF "Home" (hero_clean, cream_group, services_group_top_content, contact_group…).
+ * Los layouts flexibles de la home usan esos mismos nombres de campo, así que se leen
+ * directo de postmeta y se guardan como filas de flexible_content, en el orden que tenía
+ * la home. No se borra nada: los metadatos antiguos quedan donde estaban.
+ *
+ * Corre una sola vez (opción traduc_home_flexible_migration) en la primera carga después
+ * de desplegar, para que la home nunca quede vacía. Si una página ya tiene filas
+ * flexibles, solo se le cambia la plantilla.
+ */
+define('TRADUC_FLEXIBLE_FIELD', 'field_6a653519bc972');
+define('TRADUC_HOME_FLEX_MIGRATION', '1');
+
+function traduc_read_legacy_meta($post_id, $field, $prefix = '') {
+  if (empty($field['name'])) return null;
+  $key = $prefix . $field['name'];
+
+  if ($field['type'] === 'group') {
+    $out = array();
+    foreach ($field['sub_fields'] as $sub) {
+      $value = traduc_read_legacy_meta($post_id, $sub, $key . '_');
+      if ($value !== null) $out[$sub['name']] = $value;
+    }
+    return $out ? $out : null;
+  }
+
+  if (!metadata_exists('post', $post_id, $key)) return null;
+  $raw = get_post_meta($post_id, $key, true);
+
+  if ($field['type'] === 'repeater') {
+    $rows = array();
+    for ($i = 0; $i < (int) $raw; $i++) {
+      $row = array();
+      foreach ($field['sub_fields'] as $sub) {
+        $value = traduc_read_legacy_meta($post_id, $sub, $key . '_' . $i . '_');
+        if ($value !== null) $row[$sub['name']] = $value;
+      }
+      $rows[] = $row;
+    }
+    return $rows;
+  }
+  return $raw;
+}
+
+function traduc_home_flexible_rows($post_id) {
+  $flexible = acf_get_field(TRADUC_FLEXIBLE_FIELD);
+  if (!$flexible || empty($flexible['layouts'])) return array();
+
+  $layouts = array();
+  foreach ($flexible['layouts'] as $layout) {
+    $layouts[$layout['name']] = $layout;
+  }
+
+  // Mismo orden que tenía templates/traduc-page-template.php
+  $order = array(
+    'home_hero', 'home-marquee-bar', 'manifesto', 'process_steps', 'services_blocks',
+    'flexible-customers-section', 'metricas', 'about', 'flexible-testimonial', 'cotizador',
+    'flexible_contact', 'flexible_faqs', 'flexible_cta_band',
+  );
+
+  $rows = array();
+  foreach ($order as $name) {
+    if (empty($layouts[$name])) return array(); // faltan layouts: no se migra a medias
+    $row = array('acf_fc_layout' => $name);
+    foreach ($layouts[$name]['sub_fields'] as $sub) {
+      if ($sub['type'] === 'gallery') continue;
+      $value = traduc_read_legacy_meta($post_id, $sub);
+      if ($value !== null) $row[$sub['name']] = $value;
+    }
+    // Los logos del hero salían de la sección de clientes: ahora son una galería propia
+    if ($name === 'home_hero') {
+      $logos = array();
+      $count = (int) get_post_meta($post_id, 'customers_group_customer_list', true);
+      for ($i = 0; $i < $count; $i++) {
+        $image = (int) get_post_meta($post_id, 'customers_group_customer_list_' . $i . '_image', true);
+        if ($image) $logos[] = $image;
+      }
+      $row['logos'] = $logos;
+    }
+    $rows[] = $row;
+  }
+  return $rows;
+}
+
+function traduc_migrate_home_to_flexible() {
+  if (get_option('traduc_home_flexible_migration') === TRADUC_HOME_FLEX_MIGRATION) return;
+  if (!function_exists('acf_get_field') || !function_exists('update_field')) return;
+
+  $pages = get_posts(array(
+    'post_type'   => 'page',
+    'post_status' => 'any',
+    'numberposts' => -1,
+    'fields'      => 'ids',
+    'meta_key'    => '_wp_page_template',
+    'meta_value'  => 'templates/traduc-page-template.php',
+  ));
+
+  $ok = true;
+  foreach ($pages as $page_id) {
+    if (!get_post_meta($page_id, 'flexible_content', true)) {
+      $rows = traduc_home_flexible_rows($page_id);
+      if (!$rows || !update_field(TRADUC_FLEXIBLE_FIELD, $rows, $page_id)) {
+        $ok = false;
+        continue;
+      }
+    }
+    update_post_meta($page_id, '_wp_page_template', 'templates/flexible-page-template.php');
+  }
+
+  if ($ok) {
+    update_option('traduc_home_flexible_migration', TRADUC_HOME_FLEX_MIGRATION, false);
+    sajo_clear_cache_integrations();
+  }
+}
+add_action('init', 'traduc_migrate_home_to_flexible', 99);
+
 add_filter('acf/format_value/type=link', 'traduc_replace_legacy_whatsapp_links', 20);
 add_filter('acf/format_value/type=url', 'traduc_replace_legacy_whatsapp_links', 20);
 add_filter('acf/format_value/type=text', 'traduc_replace_legacy_whatsapp_links', 20);

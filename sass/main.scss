@@ -3,10 +3,9 @@
 
 // sajo include zone (don't delete anything below)
 // #SajoPartials
-@import "./partials/home/cotizador";
+@import "./partials/flexible/cotizador";
 @import "./partials/globals/whatsapp-float";
 @import "./partials/flexible/flexible-customers-section";
-@import "./partials/home/customers-section";
 @import "./partials/flexible/flexible_contact";
 @import "./partials/flexible/flexible_pillars";
 @import "./partials/flexible/flexible_cta_band";
@@ -24,16 +23,13 @@
 @import "./partials/blog/blog-hero";
 @import "./partials/globals/footer";
 @import "./partials/home/cta-band";
-@import "./partials/home/faqs";
-@import "./partials/home/contact";
-@import "./partials/home/testimonial";
-@import "./partials/home/about";
-@import "./partials/home/metricas";
-@import "./partials/home/section-services";
-@import "./partials/home/section--cream";
-@import "./partials/home/section-sm";
-@import "./partials/home/marquee-bar";
-@import "./partials/home/hero";
+@import "./partials/flexible/about";
+@import "./partials/flexible/metricas";
+@import "./partials/flexible/services_blocks";
+@import "./partials/flexible/process_steps";
+@import "./partials/flexible/manifesto";
+@import "./partials/flexible/marquee-bar";
+@import "./partials/flexible/home_hero";
 @import "./partials/globals/header";
 
 // #SajoTemplates

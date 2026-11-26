@@ -1,29 +1,13 @@
-   
 <?php
 /**
- * 
- * Template Name: traduc-page
- * 
+ * Plantilla antigua de la home (ya no aparece en el selector de plantillas).
+ *
+ * La home ahora usa la plantilla flexible (flexible-page-template.php) y sus secciones se
+ * ordenan desde el campo "flexible_content". La migración de functions.php
+ * (traduc_migrate_home_to_flexible) cambia la plantilla de la página automáticamente; este
+ * archivo solo existe por si alguna página aún apunta a él, y pinta lo mismo que la flexible.
  */
 if ( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly.
 }
-get_header();
-?>
-<main id="traduc-page-template-bcc979">
-    <?php get_template_part( 'partials/home/hero' ); ?>
-    <?php get_template_part('partials/home/marquee-bar'); ?>
-    <?php get_template_part('partials/home/section-sm'); ?>
-    <?php get_template_part('partials/home/section--cream'); ?>
-    <?php get_template_part('partials/home/section-services'); ?>
-    <?php get_template_part('partials/home/customers-section'); ?>
-    <?php get_template_part('partials/home/metricas'); ?>
-    <?php get_template_part('partials/home/about'); ?>
-    <?php get_template_part('partials/home/testimonial'); ?>
-    <?php get_template_part('partials/home/cotizador'); ?>
-    <?php get_template_part('partials/home/contact'); ?>
-    <?php get_template_part('partials/home/faqs'); ?>
-    <?php get_template_part('partials/home/cta-band'); ?>
-</main>
-<?php get_footer(); ?>
-                    
+require get_template_directory() . '/templates/flexible-page-template.php';

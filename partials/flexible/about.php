@@ -15,10 +15,10 @@
 if ( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly.
 }
-$about_content = get_field('about_content');
+$about_content = get_sub_field('about_content');
 $about = $about_content['about'];
 $mision = $about_content['mision'];
-$pillars = get_field('pillars');
+$pillars = get_sub_field('pillars');
 ?>
 <section class="about-partial-7662a5 section section--cream" id="nosotros" style="overflow:hidden;position:relative">
     <div class="section-bignum" style="right:-40px;bottom:-60px">¶</div>

@@ -18,9 +18,9 @@
 if ( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly.
 }
-$services = get_field('services_group');
+$services = get_sub_field('services_group');
 $top = $services['top_content'] ?? array();
-$blocks_acf = get_field('services_blocks') ?: array();
+$blocks_acf = get_sub_field('services_blocks') ?: array();
 
 // Valores por defecto (los del pedido del cliente) mientras los campos estén vacíos.
 $defaults = array(

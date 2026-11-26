@@ -15,7 +15,7 @@
 if ( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly.
 }
-$metrics = get_field('metrics_group');
+$metrics = get_sub_field('metrics_group');
 if(!empty($metrics)):
 ?>
 <section class="metricas-partial-8091d3">

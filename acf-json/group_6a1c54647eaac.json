@@ -21,12 +21,135 @@
             "selected": 0
         },
         {
+            "key": "field_d90cdc89a9174",
+            "label": "Cabecera limpia",
+            "name": "hero_clean",
+            "aria-label": "",
+            "type": "group",
+            "instructions": "Cabecera de la home: título, subtítulo, un botón y la fila de logos de clientes.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "layout": "block",
+            "sub_fields": [
+                {
+                    "key": "field_14c6d4b17020a",
+                    "label": "Título (H1)",
+                    "name": "title",
+                    "aria-label": "",
+                    "type": "textarea",
+                    "instructions": "Único H1 de la página.",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "Expertos en Traducciones Oficiales Certificadas",
+                    "maxlength": "",
+                    "allow_in_bindings": 0,
+                    "rows": 2,
+                    "placeholder": "",
+                    "new_lines": ""
+                },
+                {
+                    "key": "field_5a08ab555d27d",
+                    "label": "Subtítulo",
+                    "name": "subtitle",
+                    "aria-label": "",
+                    "type": "textarea",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "Traductores oficiales con más de 20 años de experiencia. Documentos aceptados por embajadas, universidades y entidades migratorias.",
+                    "maxlength": "",
+                    "allow_in_bindings": 0,
+                    "rows": 3,
+                    "placeholder": "",
+                    "new_lines": ""
+                },
+                {
+                    "key": "field_85100adbaa091",
+                    "label": "Texto del botón",
+                    "name": "cta_label",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "El botón baja con scroll suave al cotizador (#cotizador).",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "Cotiza gratis",
+                    "maxlength": "",
+                    "allow_in_bindings": 0,
+                    "placeholder": "",
+                    "prepend": "",
+                    "append": ""
+                },
+                {
+                    "key": "field_97d42a069b8d8",
+                    "label": "Mostrar logos de clientes",
+                    "name": "show_logos",
+                    "aria-label": "",
+                    "type": "true_false",
+                    "instructions": "Usa los logos de la pestaña \"Customers\".",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "message": "",
+                    "default_value": 1,
+                    "allow_in_bindings": 0,
+                    "ui_on_text": "",
+                    "ui_off_text": "",
+                    "ui": 1
+                },
+                {
+                    "key": "field_1de0f1105e77e",
+                    "label": "Texto accesible de los logos",
+                    "name": "logos_label",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "Lo leen los lectores de pantalla; no se ve en pantalla.",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "Algunos de nuestros clientes",
+                    "maxlength": "",
+                    "allow_in_bindings": 0,
+                    "placeholder": "",
+                    "prepend": "",
+                    "append": ""
+                }
+            ]
+        },
+        {
             "key": "field_6a1c547f8d497",
-            "label": "Hero content",
+            "label": "Hero content (anterior)",
             "name": "hero_content",
             "aria-label": "",
             "type": "group",
-            "instructions": "",
+            "instructions": "Estos campos ya no se muestran en la cabecera de la home (se conservan por si se quieren reutilizar). La cabecera actual se edita en \"Cabecera limpia\".",
             "required": 0,
             "conditional_logic": 0,
             "wrapper": {
@@ -2511,5 +2634,5 @@
     "display_title": "",
     "allow_ai_access": false,
     "ai_description": "",
-    "modified": 1788024158
+    "modified": 1795702907
 }

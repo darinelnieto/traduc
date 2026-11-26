@@ -37,6 +37,11 @@ $max-width: 1240px;
 // }
 html{
     margin-top: 0 !important;
+    // Scroll suave para los enlaces internos (#cotizador, #contacto)
+    scroll-behavior: smooth;
+    @media (prefers-reduced-motion: reduce){
+        scroll-behavior: auto;
+    }
     .container{
         max-width: 1240px;
     }

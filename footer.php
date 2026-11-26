@@ -14,6 +14,8 @@ if ( ! defined( 'ABSPATH' ) ) {
     <?php get_template_part('partials/globals/footer'); ?>
 </footer>
 
+<?php get_template_part('partials/globals/whatsapp-float'); ?>
+
 </div>
 
 <?php wp_footer(); ?>

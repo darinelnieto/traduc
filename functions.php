@@ -226,7 +226,75 @@ if (function_exists('acf_add_options_page')){
     'menu_title'     => 'SEO',
     'parent_slug'   => 'theme-settings',
   ));
+  acf_add_options_sub_page(array(
+    'page_title'     => 'Conversión (WhatsApp, cotizador, formulario y medición)',
+    'menu_title'     => 'Conversión',
+    'menu_slug'      => 'acf-options-conversion',
+    'parent_slug'   => 'theme-settings',
+  ));
 }
+
+/**
+ * Conversión: helpers compartidos (WhatsApp, cotizador, formulario y medición).
+ * Todos los textos viven en Theme Settings → Conversión; los valores por defecto
+ * de aquí son los mismos del pedido del cliente y se usan mientras el campo esté vacío.
+ */
+function traduc_option($name, $default = '') {
+  $value = function_exists('get_field') ? get_field($name, 'option') : null;
+  if ($value === null || $value === '' || $value === false) {
+    return $default;
+  }
+  return $value;
+}
+
+function traduc_whatsapp_number() {
+  $number = preg_replace('/\D+/', '', (string) traduc_option('wa_number', '573123053049'));
+  return $number ? $number : '573123053049';
+}
+
+function traduc_whatsapp_message() {
+  return (string) traduc_option('wa_message', 'Hola, quiero cotizar una traducción oficial');
+}
+
+/**
+ * Enlace wa.me con texto prellenado (rawurlencode equivale a encodeURIComponent para estos textos).
+ */
+function traduc_whatsapp_url($message = null) {
+  if ($message === null) {
+    $message = traduc_whatsapp_message();
+  }
+  return 'https://wa.me/' . traduc_whatsapp_number() . '?text=' . rawurlencode($message);
+}
+
+/**
+ * Los enlaces wa.link antiguos están guardados en ACF (hero, cta-band, panel de contacto y footer).
+ * Mientras se cambian en el admin, se reemplazan al pintarlos por wa.me con texto prellenado.
+ * Cuando ya no existan en ACF, este filtro no hace nada.
+ */
+function traduc_legacy_whatsapp_links() {
+  return apply_filters('traduc_legacy_whatsapp_links', array(
+    'https://wa.link/h2njfj',
+    'http://wa.link/h2njfj',
+    'https://wa.link/80eqoc',
+    'http://wa.link/80eqoc',
+  ));
+}
+
+function traduc_replace_legacy_whatsapp_links($value) {
+  if (is_string($value)) {
+    if (strpos($value, 'wa.link/') === false) return $value;
+    return str_replace(traduc_legacy_whatsapp_links(), traduc_whatsapp_url(), $value);
+  }
+  if (is_array($value) && isset($value['url']) && is_string($value['url'])) {
+    $value['url'] = traduc_replace_legacy_whatsapp_links($value['url']);
+  }
+  return $value;
+}
+add_filter('acf/format_value/type=link', 'traduc_replace_legacy_whatsapp_links', 20);
+add_filter('acf/format_value/type=url', 'traduc_replace_legacy_whatsapp_links', 20);
+add_filter('acf/format_value/type=text', 'traduc_replace_legacy_whatsapp_links', 20);
+add_filter('acf/format_value/type=textarea', 'traduc_replace_legacy_whatsapp_links', 20);
+add_filter('acf/format_value/type=wysiwyg', 'traduc_replace_legacy_whatsapp_links', 20);
 // Testimonials
 add_theme_support('post-thumbnails');
 add_post_type_support( 'testimonials', 'thumbnail' );

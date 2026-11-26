@@ -1,0 +1,151 @@
+{
+    "key": "group_aa3ab206a1ca7",
+    "title": "Conversión",
+    "fields": [
+        {
+            "key": "field_af117cdfbb613",
+            "label": "WhatsApp",
+            "name": "",
+            "aria-label": "",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placement": "top",
+            "endpoint": 0,
+            "selected": 0
+        },
+        {
+            "key": "field_9aa24f328c72d",
+            "label": "Número de WhatsApp",
+            "name": "wa_number",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Solo dígitos, con indicativo de país y sin \"+\" (formato wa.me).",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "573123053049",
+            "maxlength": "",
+            "allow_in_bindings": 0,
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_62ff92074b678",
+            "label": "Mensaje prellenado general",
+            "name": "wa_message",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "Se usa en el botón flotante y en los enlaces de WhatsApp del sitio.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "Hola, quiero cotizar una traducción oficial",
+            "maxlength": "",
+            "allow_in_bindings": 0,
+            "rows": 2,
+            "placeholder": "",
+            "new_lines": ""
+        },
+        {
+            "key": "field_55cfb917b1fa1",
+            "label": "Mensaje \"¿Otro documento?\"",
+            "name": "wa_other_doc_message",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "Se usa en el enlace \"¿Otro documento?\" del bloque de Traducción Certificada.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "Hola, quiero cotizar la traducción de otro tipo de documento",
+            "maxlength": "",
+            "allow_in_bindings": 0,
+            "rows": 2,
+            "placeholder": "",
+            "new_lines": ""
+        },
+        {
+            "key": "field_4b4b52bd05767",
+            "label": "Mostrar botón flotante",
+            "name": "wa_float_enabled",
+            "aria-label": "",
+            "type": "true_false",
+            "instructions": "Botón circular abajo a la izquierda en todo el sitio (el chat de Atiende está a la derecha).",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "message": "",
+            "default_value": 1,
+            "allow_in_bindings": 0,
+            "ui_on_text": "",
+            "ui_off_text": "",
+            "ui": 1
+        },
+        {
+            "key": "field_597761d5516dc",
+            "label": "Texto accesible del botón flotante",
+            "name": "wa_float_label",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Se usa como aria-label y como texto al pasar el mouse.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "Escríbanos por WhatsApp",
+            "maxlength": "",
+            "allow_in_bindings": 0,
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "options_page",
+                "operator": "==",
+                "value": "acf-options-conversion"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "",
+    "show_in_rest": 0,
+    "display_title": "",
+    "allow_ai_access": false,
+    "ai_description": "",
+    "modified": 1795703087
+}

@@ -28,7 +28,8 @@ $cta = get_field('sticky_link', 'option');
         <div>
           <div class="footer__logo"><?= $logo ?? ''; ?></div>
           <p class="footer__tagline"><?= $intro ?? ''; ?></p>
-          <a href="<?= $cta['url'] ?? '#contacto'; ?>" class="btn btn--terra whatsapp-chat" style="font-size:13px;padding:10px 20px">
+          <?php $cta_is_wa = !empty($cta['url']) && preg_match('#wa\.(me|link)/|api\.whatsapp\.com#', $cta['url']); ?>
+          <a href="<?= $cta['url'] ?? '#contacto'; ?>" class="btn btn--terra whatsapp-chat" style="font-size:13px;padding:10px 20px"<?php if($cta_is_wa): ?> target="_blank" rel="noopener" data-track="whatsapp" data-origen="footer"<?php endif; ?>>
             <?= $cta['title'] ?? 'Solicitar cotización'; ?> →
           </a>
         </div>

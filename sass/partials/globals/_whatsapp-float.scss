@@ -1,0 +1,42 @@
+// Botón flotante de WhatsApp: abajo a la IZQUIERDA (el chat de Atiende va a la derecha).
+// z-index por debajo del widget de Atiende (2147483646/7) para no taparlo nunca,
+// pero por encima del header fijo (200) y del resto del sitio.
+.wa-float {
+    position: fixed;
+    left: 20px;
+    // Centrado vertical con el botón de Atiende (60px en bottom:20px)
+    bottom: calc(22px + env(safe-area-inset-bottom, 0px));
+    z-index: 2147483000;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: #25D366;
+    color: $white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .22);
+    text-decoration: none;
+    transform: translateY(calc(-1 * var(--wa-shift, 0px)));
+    transition: transform .3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow .2s ease, background-color .2s ease;
+    &:hover {
+        background: #1ebe5b;
+        color: $white;
+        box-shadow: 0 10px 28px rgba(0, 0, 0, .28);
+    }
+    &:focus-visible {
+        outline: 3px solid $text_dark;
+        outline-offset: 3px;
+    }
+    .wa-float__icon {
+        width: 30px;
+        height: 30px;
+        display: block;
+    }
+    @media (prefers-reduced-motion: reduce) {
+        transition: none;
+    }
+    @media print {
+        display: none;
+    }
+}

@@ -66,6 +66,27 @@
             "placeholder": "",
             "prepend": "",
             "append": ""
+        },
+        {
+            "key": "field_9c638d3833ed2",
+            "label": "Equivalencias del tipo de documento",
+            "name": "hubspot_type_map",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "Una línea por tipo del formulario corto: \"Tipo = valor de tipo_de_documento en HubSpot | valor de sector en HubSpot\". Los valores deben coincidir con las opciones del formulario en HubSpot.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "Certificada = Certificada \/ Apostilla | Personal \/ Migratorio\r\nMédica = Médico \/ Clínico | Salud \/ Life Sciences\r\nLegal = Legal \/ Contractual | Legal \/ Regulatorio\r\nOtro = Otro | Personal \/ Migratorio",
+            "maxlength": "",
+            "allow_in_bindings": 0,
+            "rows": 4,
+            "placeholder": "",
+            "new_lines": ""
         }
     ],
     "location": [
@@ -89,5 +110,5 @@
     "display_title": "",
     "allow_ai_access": false,
     "ai_description": "",
-    "modified": 1780495000
+    "modified": 1795703702
 }

@@ -1,10 +1,11 @@
 <?php
 $script_handle = 'contact-js';
+$script_file = get_template_directory() . '/js/partials-min/contact.min.js';
 wp_enqueue_script(
     $script_handle,
     get_template_directory_uri() . '/js/partials-min/contact.min.js',
-    array('jquery'),
-    null,
+    array(),
+    file_exists($script_file) ? filemtime($script_file) : null,
     true
 );
 /**
@@ -16,14 +17,6 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly.
 }
 
-$hubspot_portal_id = get_field( 'hubspot_portal_id', 'option' );
-$hubspot_form_id = get_field( 'hubspot_form_id', 'option' );
-$hubspot_region = get_field( 'hubspot_region', 'option' );
-
-// Fallbacks avoid empty embed attributes when ACF options are not yet configured.
-$hubspot_portal_id = $hubspot_portal_id ? $hubspot_portal_id : '51136954';
-$hubspot_form_id = $hubspot_form_id ? $hubspot_form_id : '8cb046c1-a274-4e58-a4a9-8524d01c2ade';
-$hubspot_region = $hubspot_region ? $hubspot_region : 'na1';
 $contact = get_field('contact_group');
 $form_txt = $contact['form'];
 $panel_r = $contact['contact_panel'];
@@ -50,14 +43,7 @@ $panel_r = $contact['contact_panel'];
           <?php endif; if(!empty($form_txt['subtitle'])): ?>
             <p class="form-sub" data-aos="fade-up"><?= $form_txt['subtitle']; ?></p>
           <?php endif; ?>
-          <div
-            id="hsQuoteForm"
-            class="form-grid"
-            data-portal-id="<?php echo esc_attr( $hubspot_portal_id ); ?>"
-            data-form-id="<?php echo esc_attr( $hubspot_form_id ); ?>"
-            data-region="<?php echo esc_attr( $hubspot_region ); ?>"
-            data-aos="fade-up"
-          ></div>
+          <?php get_template_part('partials/globals/quote-form'); ?>
           <?php if(!empty($form_txt['answer'])): ?>
             <div>
               <span class="text-12" data-aos="fade-up"><?= $form_txt['answer']; ?></span>

@@ -1,4 +1,6 @@
 .flexible-contact-partial-322307 {
+    // El header es fijo (68px): "Prefiero que me contacten" no debe dejar el título debajo
+    scroll-margin-top: 68px;
     background: $text_white;
     overflow: hidden;
     padding: 112px 0;
@@ -67,6 +69,12 @@
                         letter-spacing: .5px;
                         color: $text_marron;
                         text-transform: uppercase;
+                        .fl__optional {
+                            text-transform: none;
+                            font-weight: 400;
+                            letter-spacing: 0;
+                            color: #aca997;
+                        }
                     }
                     .fi, .fs, .ft {
                         font-family: 'Inter', sans-serif;
@@ -90,6 +98,11 @@
                         background-position: right 14px center;
                         padding-right: 38px;
                     }
+                }
+                .quote-form__feedback {
+                    font-size: 14px;
+                    color: #b3261e;
+                    margin-top: -12px;
                 }
                 .fg--full {
                     grid-column: 1 / -1;

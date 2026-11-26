@@ -74,6 +74,13 @@ function sajo_scripts() {
 
   $inline_js = 'const _sajoURI_ = "' . esc_js(get_template_directory_uri()) . '", _sajoURL_ = "' . esc_js(get_site_url()) . '";';
   wp_add_inline_script('main-scripts', $inline_js, 'before');
+
+  // Origen de la visita (UTM, gclid, fbclid, página de entrada) en todas las páginas
+  $attribution_file = get_template_directory() . '/js/partials-min/attribution.min.js';
+  if (file_exists($attribution_file)) {
+    wp_enqueue_script('traduc-attribution', get_template_directory_uri() . '/js/partials-min/attribution.min.js', array(), filemtime($attribution_file), true);
+    wp_script_add_data('traduc-attribution', 'strategy', 'defer');
+  }
 }
 add_action('wp_enqueue_scripts', 'sajo_scripts');
 

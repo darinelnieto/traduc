@@ -81,6 +81,13 @@ function sajo_scripts() {
     wp_enqueue_script('traduc-attribution', get_template_directory_uri() . '/js/partials-min/attribution.min.js', array(), filemtime($attribution_file), true);
     wp_script_add_data('traduc-attribution', 'strategy', 'defer');
   }
+
+  // Eventos para Google Tag Manager (window.dataLayer) en todas las páginas
+  $tracking_file = get_template_directory() . '/js/partials-min/tracking.min.js';
+  if (file_exists($tracking_file)) {
+    wp_enqueue_script('traduc-tracking', get_template_directory_uri() . '/js/partials-min/tracking.min.js', array(), filemtime($tracking_file), true);
+    wp_script_add_data('traduc-tracking', 'strategy', 'defer');
+  }
 }
 add_action('wp_enqueue_scripts', 'sajo_scripts');
 
@@ -297,6 +304,16 @@ function traduc_replace_legacy_whatsapp_links($value) {
   }
   return $value;
 }
+/**
+ * ID de Google Tag Manager: constante TRADUC_GTM_ID (wp-config.php) o campo ACF de opciones gtm_id
+ * (Theme Settings → Conversión → Medición). Sin ID no se imprime nada.
+ */
+function traduc_gtm_id() {
+  $id = defined('TRADUC_GTM_ID') ? (string) TRADUC_GTM_ID : (string) traduc_option('gtm_id', '');
+  $id = strtoupper(trim($id));
+  return preg_match('/^GTM-[A-Z0-9]+$/', $id) ? $id : '';
+}
+
 /**
  * Tipos de documento compartidos por el cotizador y el formulario (uno por línea en ACF).
  */

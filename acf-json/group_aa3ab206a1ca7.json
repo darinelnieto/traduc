@@ -842,6 +842,45 @@
             "rows": 2,
             "placeholder": "",
             "new_lines": ""
+        },
+        {
+            "key": "field_576875a957878",
+            "label": "Medición",
+            "name": "",
+            "aria-label": "",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placement": "top",
+            "endpoint": 0,
+            "selected": 0
+        },
+        {
+            "key": "field_bed6b7a23ba0b",
+            "label": "ID de Google Tag Manager",
+            "name": "gtm_id",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Formato GTM-XXXXXXX. Si se deja vacío no se carga GTM. Si en wp-config.php existe la constante TRADUC_GTM_ID, esa tiene prioridad. Ojo: Google Ads (gtag AW-18345180587) ya se carga desde Theme Settings → SEO → Metadatos y js\/partials\/header.js envía su conversión en cada clic a WhatsApp; si esas mismas etiquetas se configuran dentro de GTM se contarán dos veces.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "allow_in_bindings": 0,
+            "placeholder": "GTM-XXXXXXX",
+            "prepend": "",
+            "append": ""
         }
     ],
     "location": [
@@ -865,5 +904,5 @@
     "display_title": "",
     "allow_ai_access": false,
     "ai_description": "",
-    "modified": 1795703702
+    "modified": 1795704032
 }

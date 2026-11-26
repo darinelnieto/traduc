@@ -404,7 +404,7 @@
                 },
                 {
                     "key": "field_6a1dab66a56d6",
-                    "label": "Cerificado",
+                    "label": "Certificado",
                     "name": "",
                     "aria-label": "",
                     "type": "tab",
@@ -1781,7 +1781,7 @@
                         "class": "",
                         "id": ""
                     },
-                    "default_value": "A lo largo de 20 años de trayectoria, hemoos podido trabajar para grandes clientes como:",
+                    "default_value": "A lo largo de 20 años de trayectoria, hemos podido trabajar para grandes clientes como:",
                     "maxlength": "",
                     "allow_in_bindings": 0,
                     "rows": 3,
@@ -3042,5 +3042,5 @@
     "display_title": "",
     "allow_ai_access": false,
     "ai_description": "",
-    "modified": 1795703334
+    "modified": 1795704092
 }

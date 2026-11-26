@@ -113,6 +113,14 @@
                         color: $text_marron;
                         line-height: 1.75;
                     }
+                    .service-card__subtitle {
+                        font-family: $playfair;
+                        font-style: italic;
+                        font-size: 17px;
+                        color: $text_marron;
+                        line-height: 1.5;
+                        margin: 0;
+                    }
                     .service-card__list {
                         margin: 18px 0;
                         border-top: 1px solid $verde-100;
@@ -139,6 +147,33 @@
                     .service-card__cta {
                         margin-top: auto;
                         padding-top: 16px;
+                        display: flex;
+                        flex-wrap: wrap;
+                        align-items: center;
+                        justify-content: space-between;
+                        gap: 16px 24px;
+                        .service-card__other {
+                            display: inline-flex;
+                            align-items: center;
+                            gap: 8px;
+                            font-size: 14px;
+                            font-weight: 600;
+                            color: $green_dark;
+                            text-decoration: underline;
+                            text-decoration-color: $verde-300;
+                            text-underline-offset: 4px;
+                            transition: color .2s, text-decoration-color .2s;
+                            .service-card__other-icon {
+                                width: 18px;
+                                height: 18px;
+                                color: #25D366;
+                                flex-shrink: 0;
+                            }
+                            &:hover {
+                                color: $verde-900;
+                                text-decoration-color: $green_dark;
+                            }
+                        }
                         .btn-arrow{
                             @include btn;
                             background: transparent;
@@ -149,6 +184,46 @@
                                 transition: letter-spacing .2s;
                                 display: inline-block;
                             }
+                        }
+                    }
+                }
+            }
+            // Bloques de servicios: el número va en la esquina para que el título arranque arriba
+            &.services-grid--blocks {
+                .service-card__header {
+                    position: absolute;
+                    top: 20px;
+                    right: 28px;
+                    padding: 0;
+                    z-index: -1;
+                    .service-card__num {
+                        float: none;
+                        margin: 0;
+                        font-size: 72px;
+                        @media(max-width: 768px){
+                            font-size: 56px;
+                        }
+                    }
+                }
+                .service-card__content {
+                    padding-top: 36px;
+                    @media(max-width: 768px){
+                        padding: 28px 24px 28px;
+                    }
+                    .service-card__title {
+                        margin-top: 0;
+                        padding-right: 72px;
+                    }
+                }
+            }
+            .service-card--wide {
+                grid-column: 1 / -1;
+                .service-card__content {
+                    .service-card__list {
+                        @media(min-width: 769px){
+                            display: grid;
+                            grid-template-columns: repeat(2, 1fr);
+                            column-gap: 40px;
                         }
                     }
                 }

@@ -1096,11 +1096,11 @@
                 },
                 {
                     "key": "field_6a1efddf42ed2",
-                    "label": "Services",
+                    "label": "Services (anterior)",
                     "name": "services",
                     "aria-label": "",
                     "type": "repeater",
-                    "instructions": "",
+                    "instructions": "Estas tarjetas ya no se muestran en la home. Los servicios ahora se editan en \"Bloques de servicios\" (más abajo). El encabezado de la sección (Top content) sí se sigue usando.",
                     "required": 0,
                     "conditional_logic": 0,
                     "wrapper": {
@@ -1278,6 +1278,414 @@
                             "create_options": 0,
                             "save_options": 0,
                             "parent_repeater": "field_6a1efddf42ed2"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "key": "field_cac8adef52cc5",
+            "label": "Bloques de servicios",
+            "name": "services_blocks",
+            "aria-label": "",
+            "type": "group",
+            "instructions": "Tres bloques: el primero a todo el ancho y los otros dos debajo, en dos columnas.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "layout": "block",
+            "sub_fields": [
+                {
+                    "key": "field_d3aee3f369d3d",
+                    "label": "Bloque 1 · Traducción Certificada (ancho completo)",
+                    "name": "certificada",
+                    "aria-label": "",
+                    "type": "group",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "layout": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_af637dfa150ff",
+                            "label": "Título",
+                            "name": "title",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "Traducción Certificada",
+                            "maxlength": "",
+                            "allow_in_bindings": 0,
+                            "placeholder": "",
+                            "prepend": "",
+                            "append": ""
+                        },
+                        {
+                            "key": "field_4d5b1b5083a25",
+                            "label": "Subtítulo",
+                            "name": "subtitle",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "Realizada por traductores oficiales certificados",
+                            "maxlength": "",
+                            "allow_in_bindings": 0,
+                            "placeholder": "",
+                            "prepend": "",
+                            "append": ""
+                        },
+                        {
+                            "key": "field_c31e766931fa2",
+                            "label": "Lista",
+                            "name": "items",
+                            "aria-label": "",
+                            "type": "textarea",
+                            "instructions": "Un ítem por línea.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "Pasaportes, licencias y documentos de identidad\r\nDiplomas, actas y certificados académicos\r\nCartas y declaraciones de apoyo para asilo\r\nCertificados laborales, de ingresos y antecedentes\r\nHistorias clínicas y registros médicos\r\nRegistros civiles: nacimiento, matrimonio y defunción",
+                            "maxlength": "",
+                            "allow_in_bindings": 0,
+                            "rows": 7,
+                            "placeholder": "",
+                            "new_lines": ""
+                        },
+                        {
+                            "key": "field_a37d2ec2407aa",
+                            "label": "Texto del enlace \"¿Otro documento?\"",
+                            "name": "other_doc_label",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "Abre WhatsApp con el mensaje \"¿Otro documento?\" de Theme Settings → Conversión. Déjalo vacío para ocultarlo.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "¿Otro documento?",
+                            "maxlength": "",
+                            "allow_in_bindings": 0,
+                            "placeholder": "",
+                            "prepend": "",
+                            "append": ""
+                        },
+                        {
+                            "key": "field_3e3ebfdcba6ed",
+                            "label": "Texto del enlace",
+                            "name": "more_label",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "Saber más",
+                            "maxlength": "",
+                            "allow_in_bindings": 0,
+                            "placeholder": "",
+                            "prepend": "",
+                            "append": ""
+                        },
+                        {
+                            "key": "field_09531b406ca01",
+                            "label": "URL del enlace",
+                            "name": "more_url",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "Ruta interna, por ejemplo \/traduccion-medica-especializada\/",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "\/traduccion-oficial-certificada\/",
+                            "maxlength": "",
+                            "allow_in_bindings": 0,
+                            "placeholder": "",
+                            "prepend": "",
+                            "append": ""
+                        }
+                    ]
+                },
+                {
+                    "key": "field_728a431a97d8e",
+                    "label": "Bloque 2 · Traducción Médica",
+                    "name": "medica",
+                    "aria-label": "",
+                    "type": "group",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "layout": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_b252287c5ee71",
+                            "label": "Título",
+                            "name": "title",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "Traducción Médica",
+                            "maxlength": "",
+                            "allow_in_bindings": 0,
+                            "placeholder": "",
+                            "prepend": "",
+                            "append": ""
+                        },
+                        {
+                            "key": "field_9f7183a31b2d5",
+                            "label": "Subtítulo",
+                            "name": "subtitle",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "Realizada por médicos traductores oficiales certificados",
+                            "maxlength": "",
+                            "allow_in_bindings": 0,
+                            "placeholder": "",
+                            "prepend": "",
+                            "append": ""
+                        },
+                        {
+                            "key": "field_b439670ed94aa",
+                            "label": "Lista",
+                            "name": "items",
+                            "aria-label": "",
+                            "type": "textarea",
+                            "instructions": "Un ítem por línea.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "Historias clínicas e informes\r\nProtocolos de investigación clínica\r\nFDA · INVIMA · Registros sanitarios\r\nConsentimientos informados",
+                            "maxlength": "",
+                            "allow_in_bindings": 0,
+                            "rows": 5,
+                            "placeholder": "",
+                            "new_lines": ""
+                        },
+                        {
+                            "key": "field_d2849e7216058",
+                            "label": "Texto del enlace",
+                            "name": "more_label",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "Saber más",
+                            "maxlength": "",
+                            "allow_in_bindings": 0,
+                            "placeholder": "",
+                            "prepend": "",
+                            "append": ""
+                        },
+                        {
+                            "key": "field_e3a089661654f",
+                            "label": "URL del enlace",
+                            "name": "more_url",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "Ruta interna, por ejemplo \/traduccion-medica-especializada\/",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "\/traduccion-medica-especializada\/",
+                            "maxlength": "",
+                            "allow_in_bindings": 0,
+                            "placeholder": "",
+                            "prepend": "",
+                            "append": ""
+                        }
+                    ]
+                },
+                {
+                    "key": "field_b86b79ed53213",
+                    "label": "Bloque 3 · Traducción Legal",
+                    "name": "legal",
+                    "aria-label": "",
+                    "type": "group",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "layout": "block",
+                    "sub_fields": [
+                        {
+                            "key": "field_8b352d0ec93ea",
+                            "label": "Título",
+                            "name": "title",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "Traducción Legal",
+                            "maxlength": "",
+                            "allow_in_bindings": 0,
+                            "placeholder": "",
+                            "prepend": "",
+                            "append": ""
+                        },
+                        {
+                            "key": "field_7f8ed3a82e096",
+                            "label": "Subtítulo",
+                            "name": "subtitle",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "Realizada por traductores oficiales certificados",
+                            "maxlength": "",
+                            "allow_in_bindings": 0,
+                            "placeholder": "",
+                            "prepend": "",
+                            "append": ""
+                        },
+                        {
+                            "key": "field_af426959558aa",
+                            "label": "Lista",
+                            "name": "items",
+                            "aria-label": "",
+                            "type": "textarea",
+                            "instructions": "Un ítem por línea.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "Contratos internacionales y poderes\r\nUSCIS · Escrituras · Sentencias\r\nDue diligence y acuerdos M&A\r\nCompliance y documentos regulatorios",
+                            "maxlength": "",
+                            "allow_in_bindings": 0,
+                            "rows": 5,
+                            "placeholder": "",
+                            "new_lines": ""
+                        },
+                        {
+                            "key": "field_0bd5521e4040d",
+                            "label": "Texto del enlace",
+                            "name": "more_label",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "Saber más",
+                            "maxlength": "",
+                            "allow_in_bindings": 0,
+                            "placeholder": "",
+                            "prepend": "",
+                            "append": ""
+                        },
+                        {
+                            "key": "field_d53c277adba2f",
+                            "label": "URL del enlace",
+                            "name": "more_url",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "Ruta interna, por ejemplo \/traduccion-medica-especializada\/",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "\/traduccion-legal-y-juridica\/",
+                            "maxlength": "",
+                            "allow_in_bindings": 0,
+                            "placeholder": "",
+                            "prepend": "",
+                            "append": ""
                         }
                     ]
                 }
@@ -2634,5 +3042,5 @@
     "display_title": "",
     "allow_ai_access": false,
     "ai_description": "",
-    "modified": 1795702907
+    "modified": 1795703334
 }

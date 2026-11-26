@@ -100,11 +100,13 @@ if (navAs.length) {
         });
     });
 }
-// Call to action event: conversión de Google Ads en clics a WhatsApp.
+// Call to action event: conversión secundaria de Google Ads ("Whatsapp Chat") en clics a WhatsApp.
 // No se bloquea la navegación: 'beacon' envía el evento aunque la página cambie.
+// El botón del cotizador queda fuera: tracking.js envía su propia conversión con el total.
 document.addEventListener('click', function(e){
     const link = e.target.closest('a.whatsapp-chat, a[href*="wa.link"], a[href*="wa.me"], a[href*="api.whatsapp.com"]');
     if (!link) return;
+    if (link.getAttribute('data-origen') === 'cotizador' || link.closest('#cotizador')) return;
     gtag_report_conversion();
 });
 function gtag_report_conversion() {

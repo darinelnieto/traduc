@@ -867,7 +867,7 @@
             "name": "gtm_id",
             "aria-label": "",
             "type": "text",
-            "instructions": "Formato GTM-XXXXXXX. Si se deja vacío no se carga GTM. Si en wp-config.php existe la constante TRADUC_GTM_ID, esa tiene prioridad. Ojo: Google Ads (gtag AW-18345180587) ya se carga desde Theme Settings → SEO → Metadatos y js\/partials\/header.js envía su conversión en cada clic a WhatsApp; si esas mismas etiquetas se configuran dentro de GTM se contarán dos veces.",
+            "instructions": "Formato GTM-XXXXXXX. Si se deja vacío no se carga GTM. Si en wp-config.php existe la constante TRADUC_GTM_ID, esa tiene prioridad. Ojo: Google Ads (gtag AW-18345180587) ya se carga desde Theme Settings → SEO → Metadatos y js\/partials\/header.js envía su conversión \"Whatsapp Chat\" en cada clic a WhatsApp (menos el botón del cotizador); si esas mismas etiquetas se configuran dentro de GTM se contarán dos veces.",
             "required": 0,
             "conditional_logic": 0,
             "wrapper": {
@@ -879,6 +879,27 @@
             "maxlength": "",
             "allow_in_bindings": 0,
             "placeholder": "GTM-XXXXXXX",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_8bc2ff167f6f9",
+            "label": "Conversión de Google Ads: cotizador → WhatsApp",
+            "name": "ads_cotizador_send_to",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "send_to de la conversión que se envía al hacer clic en \"Enviar mi cotización por WhatsApp\", con el total del cotizador como valor (COP). Formato AW-XXXXXXXXX\/etiqueta. Si se deja vacío se usa el valor por defecto.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "AW-18345180587\/tlGFCI7DncAdEKv71KtE",
+            "maxlength": "",
+            "allow_in_bindings": 0,
+            "placeholder": "AW-18345180587\/tlGFCI7DncAdEKv71KtE",
             "prepend": "",
             "append": ""
         }
@@ -904,5 +925,5 @@
     "display_title": "",
     "allow_ai_access": false,
     "ai_description": "",
-    "modified": 1795704032
+    "modified": 1795732436
 }

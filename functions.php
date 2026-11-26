@@ -87,6 +87,9 @@ function sajo_scripts() {
   if (file_exists($tracking_file)) {
     wp_enqueue_script('traduc-tracking', get_template_directory_uri() . '/js/partials-min/tracking.min.js', array(), filemtime($tracking_file), true);
     wp_script_add_data('traduc-tracking', 'strategy', 'defer');
+    wp_add_inline_script('traduc-tracking', 'window.traducTracking = ' . wp_json_encode(array(
+      'adsCotizadorSendTo' => traduc_ads_cotizador_send_to(),
+    )) . ';', 'before');
   }
 }
 add_action('wp_enqueue_scripts', 'sajo_scripts');
@@ -312,6 +315,15 @@ function traduc_gtm_id() {
   $id = defined('TRADUC_GTM_ID') ? (string) TRADUC_GTM_ID : (string) traduc_option('gtm_id', '');
   $id = strtoupper(trim($id));
   return preg_match('/^GTM-[A-Z0-9]+$/', $id) ? $id : '';
+}
+
+/**
+ * send_to de la conversión de Google Ads "Cotizador → WhatsApp" (Theme Settings → Conversión → Medición).
+ */
+function traduc_ads_cotizador_send_to() {
+  $default = 'AW-18345180587/tlGFCI7DncAdEKv71KtE';
+  $value = trim((string) traduc_option('ads_cotizador_send_to', $default));
+  return preg_match('#^AW-\d+/[A-Za-z0-9_-]+$#', $value) ? $value : $default;
 }
 
 /**

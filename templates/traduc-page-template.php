@@ -20,6 +20,7 @@ get_header();
     <?php get_template_part('partials/home/metricas'); ?>
     <?php get_template_part('partials/home/about'); ?>
     <?php get_template_part('partials/home/testimonial'); ?>
+    <?php get_template_part('partials/home/cotizador'); ?>
     <?php get_template_part('partials/home/contact'); ?>
     <?php get_template_part('partials/home/faqs'); ?>
     <?php get_template_part('partials/home/cta-band'); ?>

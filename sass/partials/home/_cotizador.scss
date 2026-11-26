@@ -1,0 +1,192 @@
+// Cotizador automático (home, antes del formulario de contacto)
+.cotizador-partial-5c1e7a {
+    background: $white;
+    padding: 112px 0;
+    position: relative;
+    // El header es fijo (68px): el scroll suave desde el hero no debe quedar debajo
+    scroll-margin-top: 68px;
+    @media(max-width: 768px){
+        padding: 76px 0;
+    }
+    .cotizador__intro {
+        margin-bottom: 48px;
+        @media(max-width: 768px){
+            margin-bottom: 32px;
+        }
+    }
+    .cotizador__card {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 1px 3px rgba(30, 28, 24, .05), 0 4px 12px rgba(30, 28, 24, .06);
+        border: 1px solid $verde-100;
+        @media(max-width: 900px){
+            grid-template-columns: 1fr;
+        }
+    }
+    // Entradas
+    .cotizador__form {
+        background: $text_white;
+        padding: 40px;
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+        @media(max-width: 768px){
+            padding: 28px 24px;
+        }
+    }
+    .cotizador__field {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+    .cotizador__label {
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: .5px;
+        text-transform: uppercase;
+        color: $text_marron;
+        margin: 0;
+    }
+    .cotizador__input,
+    .cotizador__select {
+        font-family: $inter;
+        font-size: 18px;
+        color: $text_dark;
+        background: $white;
+        border: 1.5px solid $verde-200;
+        border-radius: 6px;
+        padding: 14px 16px;
+        width: 100%;
+        outline: none;
+        transition: border-color .2s, box-shadow .2s;
+        &:focus {
+            border-color: $green_dark;
+            box-shadow: 0 0 0 3px rgba(107, 103, 81, .15);
+        }
+    }
+    .cotizador__input {
+        font-family: $playfair;
+        font-weight: 700;
+        font-size: 28px;
+        font-variant-numeric: lining-nums tabular-nums;
+        padding: 10px 16px;
+        -moz-appearance: textfield;
+    }
+    .cotizador__select {
+        -webkit-appearance: none;
+        appearance: none;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath stroke='%238A8372' stroke-width='1.5' fill='none' d='m1 1 5 5 5-5'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 16px center;
+        padding-right: 42px;
+    }
+    &.is-invalid .cotizador__input {
+        border-color: #b3261e;
+    }
+    // Resultado
+    .cotizador__result {
+        background: $bg_blue;
+        color: $text_white;
+        padding: 40px;
+        display: flex;
+        flex-direction: column;
+        @media(max-width: 768px){
+            padding: 28px 24px;
+        }
+    }
+    .cotizador__summary {
+        margin: 0;
+    }
+    .cotizador__row {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 16px;
+        padding: 12px 0;
+        border-bottom: 1px solid rgba(255, 255, 255, .08);
+        dt {
+            font-size: 13px;
+            font-weight: 500;
+            color: rgba(211, 199, 173, .75);
+        }
+        dd {
+            margin: 0;
+            font-size: 16px;
+            font-variant-numeric: tabular-nums;
+            color: $text_white;
+            white-space: nowrap;
+        }
+    }
+    .cotizador__pct {
+        color: rgba(211, 199, 173, .55);
+    }
+    &.has-discount .cotizador__row--discount {
+        dd, .cotizador__pct {
+            color: #9fd7a4;
+        }
+    }
+    .cotizador__row--total {
+        border-bottom: 0;
+        padding-top: 18px;
+        dt {
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1.8px;
+            text-transform: uppercase;
+            color: $areia-600;
+        }
+        dd {
+            font-family: $playfair;
+            font-weight: 700;
+            font-size: clamp(32px, 4vw, 44px);
+            font-variant-numeric: lining-nums tabular-nums;
+            line-height: 1.1;
+            color: $text_white;
+        }
+    }
+    .cotizador__note {
+        font-size: 12.5px;
+        line-height: 1.6;
+        color: rgba(211, 199, 173, .65);
+        margin: 8px 0 28px;
+    }
+    .cotizador__actions {
+        margin-top: auto;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+    .cotizador__btn {
+        @include btn;
+        justify-content: center;
+        white-space: normal;
+        text-align: center;
+        flex: 1 1 auto;
+        @media(max-width: 480px){
+            width: 100%;
+        }
+    }
+    .cotizador__btn--wa {
+        background: #25D366;
+        border-color: #25D366;
+        color: #0b3d1f;
+        &:hover {
+            background: #1ebe5b;
+            border-color: #1ebe5b;
+            color: #0b3d1f;
+            transform: translateY(-1px);
+        }
+    }
+    .cotizador__btn--form {
+        background: transparent;
+        border-color: rgba(211, 199, 173, .4);
+        color: $text_white;
+        &:hover {
+            border-color: $areia;
+            background: rgba(255, 255, 255, .08);
+            color: $text_white;
+        }
+    }
+}

@@ -290,6 +290,15 @@ function traduc_replace_legacy_whatsapp_links($value) {
   }
   return $value;
 }
+/**
+ * Tipos de documento compartidos por el cotizador y el formulario (uno por línea en ACF).
+ */
+function traduc_doc_types() {
+  $raw = (string) traduc_option('doc_types', "Certificada\nMédica\nLegal\nOtro");
+  $types = array_values(array_filter(array_map('trim', preg_split('/\r\n|\r|\n/', $raw))));
+  return $types ? $types : array('Certificada', 'Médica', 'Legal', 'Otro');
+}
+
 add_filter('acf/format_value/type=link', 'traduc_replace_legacy_whatsapp_links', 20);
 add_filter('acf/format_value/type=url', 'traduc_replace_legacy_whatsapp_links', 20);
 add_filter('acf/format_value/type=text', 'traduc_replace_legacy_whatsapp_links', 20);
